@@ -255,9 +255,9 @@ class ImageSaverSimple:
             },
         }
 
-    RETURN_TYPES = ("STRING","STRING")
-    RETURN_NAMES = ("hashes","a1111_params")
-    OUTPUT_TOOLTIPS = ("Comma-separated list of the hashes to chain with other Image Saver additional_hashes","Written parameters to the image metadata")
+    RETURN_TYPES = ("STRING", "STRING", "IMAGE")
+    RETURN_NAMES = ("hashes", "a1111_params", "images")
+    OUTPUT_TOOLTIPS = ("Comma-separated list of the hashes to chain with other Image Saver additional_hashes", "Written parameters to the image metadata", "Passthrough of input images")
     FUNCTION = "save_images"
 
     OUTPUT_NODE = True
@@ -292,7 +292,7 @@ class ImageSaverSimple:
         subfolder = os.path.normpath(path)
 
         result: dict[str, Any] = {
-            "result": (metadata.final_hashes, metadata.a111_params),
+            "result": (metadata.final_hashes, metadata.a111_params, images),
         }
 
         if show_preview:
@@ -342,9 +342,9 @@ class ImageSaver:
             },
         }
 
-    RETURN_TYPES = ("STRING","STRING")
-    RETURN_NAMES = ("hashes","a1111_params")
-    OUTPUT_TOOLTIPS = ("Comma-separated list of the hashes to chain with other Image Saver additional_hashes","Written parameters to the image metadata")
+    RETURN_TYPES = ("STRING", "STRING", "IMAGE")
+    RETURN_NAMES = ("hashes", "a1111_params", "images")
+    OUTPUT_TOOLTIPS = ("Comma-separated list of the hashes to chain with other Image Saver additional_hashes", "Written parameters to the image metadata", "Passthrough of input images")
     FUNCTION = "save_files"
 
     OUTPUT_NODE = True
@@ -394,7 +394,7 @@ class ImageSaver:
         subfolder = os.path.normpath(path)
 
         result: dict[str, Any] = {
-            "result": (metadata.final_hashes, metadata.a111_params),
+            "result": (metadata.final_hashes, metadata.a111_params, images),
         }
 
         if show_preview:
